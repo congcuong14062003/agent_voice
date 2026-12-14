@@ -1,0 +1,54 @@
+# Python environments and installed libraries
+.venv/
+venv/
+env/
+site-packages/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+wheels/
+
+# Downloaded models, caches and binaries
+.cache/
+.huggingface/
+models/
+checkpoints/
+*.onnx
+*.onnx.data
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+*.whl
+*.exe
+*.dll
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+
+# Generated audio and backups
+output/
+outputs/
+exports/
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.zip
+*.log
+*.backup-*
+Thumbs.db
+.DS_Store
