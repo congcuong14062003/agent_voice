@@ -40,13 +40,13 @@ def engine():
         args.update(backbone_repo=str(path/'turbo'),onnx_dir=str(path/'turbo/onnx_int8'))
     return Vieneu(**args)
 
-def export(model, text, voice, dest, pause_scale=1.0, report=lambda *a:None, cancelled=lambda:False, temperature=.65):
+def export(model, text, voice, dest, pause_scale=1.0, report=lambda *a:None, cancelled=lambda:False, temperature=.65, *, prepared_rows=None):
     import numpy as np
     import soundfile as sf
     dest=pathlib.Path(dest)
     if dest.suffix.lower()!='.wav': raise ValueError('Chọn tệp đích có đuôi .wav.')
     if len(text)>50000: raise ValueError('Một lần tối đa 50.000 ký tự. Hãy chia chương.')
-    rows=split_script(text)
+    rows=split_script(text) if prepared_rows is None else prepared_rows
     if not rows: raise ValueError('Chưa có kịch bản.')
     allowed={key for _,key in model.list_preset_voices()}
     if voice not in allowed: raise ValueError('Giọng không có trong danh sách cài sẵn.')
@@ -120,12 +120,12 @@ PRESETS={
 TEMP={'Ổn định':.48,'Cân bằng':.65,'Biến hóa hơn':.78}
 SUGGESTED={'Kể chuyện':'Minh Đức','Giải thích rõ':'Mai Anh','Bản tin gọn':'Minh Đức','Tự nhiên':'Hải Đăng'}
 
-def produce(model,text,voice,output,pause_scale,speed,gain,rate,temperature,report=lambda *a:None,cancelled=lambda:False):
+def produce(model,text,voice,output,pause_scale,speed,gain,rate,temperature,report=lambda *a:None,cancelled=lambda:False, *, prepared_rows=None):
     output=pathlib.Path(output)
     if output.suffix.lower() not in ('.mp3','.wav'): raise ValueError('Hãy chọn .mp3 hoặc .wav.')
     with tempfile.TemporaryDirectory(prefix='giong-doc-') as work:
         wav=pathlib.Path(work)/'voice.wav'
-        export(model,text,voice,wav,pause_scale,report,cancelled,temperature)
+        export(model,text,voice,wav,pause_scale,report,cancelled,temperature,prepared_rows=prepared_rows)
         report(0,0,'Đang mã hóa âm thanh…')
         return convert_audio(wav,output,speed,gain,rate,cancelled)
 

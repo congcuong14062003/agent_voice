@@ -43,3 +43,15 @@ Khắc phục
 - Lần đầu phải truy cập được PyPI và Hugging Face.
 - Đã kiểm tra tạo mẫu WAV và xuất MP3 bằng engine trên Linux.
   Chưa kiểm tra phát tiếng trong giao diện Windows.
+
+
+CLONE ĐỌC ANH–VIỆT (Mo_Web_Clone.bat)
+- Chọn Giọng từ file mẫu. Với kịch bản chỉ tiếng Anh, chọn Toàn bộ là tiếng Anh.
+- Trong kịch bản trộn hai tiếng, máy tự nhận diện. Với từ dễ nhầm, bôi đen
+  cụm tiếng Anh và bấm Đánh dấu tiếng Anh, hoặc viết [en]to[/en].
+  Ví dụ: Đọc to và rõ nhé. Hãy nghe từ [en]to[/en] trong câu này.
+- Nghe thử đọc tối đa hai đoạn đầu theo đúng chế độ xuất MP3.
+- Mẫu tốt: một người, 5–8 giây nói rõ, không nhạc, không vang và không
+  bị vỡ tiếng. Có thể thử lọc nhiễu nếu mẫu có tiếng nền nhẹ; với mẫu
+  sạch nên để tắt. Chất giọng và giọng Anh phụ thuộc mẫu và mô hình,
+  không bảo đảm giống hệt. Chỉ dùng giọng của mình hoặc được phép.
